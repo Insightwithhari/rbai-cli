@@ -4,11 +4,11 @@ description: "Drive RBAi, the research assistant for the life sciences, through 
 license: "Proprietary. Use with an RBAi account under the RBAi Terms of Service: https://rbai.thedreamlabinnovations.com/terms"
 compatibility: "Needs the rbai command (the installer at cli.thedreamlabinnovations.com, or npm install -g rbai-cli with Node.js 22 or later), network access to rbai.thedreamlabinnovations.com and a signed-in RBAi account"
 metadata:
-  version: "1.7.0"
+  version: "1.7.1"
   homepage: "https://rbai.thedreamlabinnovations.com/docs/cli-access"
 ---
 
-# Using the RBAi CLI from an AI agent (rbai 1.7.0)
+# Using the RBAi CLI from an AI agent (rbai 1.7.1)
 
 RBAi is a research assistant for the life sciences, made by The Dream Lab Innovations
 (https://rbai.thedreamlabinnovations.com). It answers biomedical questions with live databases and tools
@@ -26,7 +26,7 @@ JSON. When this guide and the CLI disagree, the CLI wins: it describes the versi
 ## 1. Check that rbai is installed
 
 ```sh
-rbai --version          # 1.7.0 or later
+rbai --version          # 1.7.1 or later
 rbai doctor -o json     # Node, the config folder, the network, the API and the sign-in, each with a fix
 ```
 

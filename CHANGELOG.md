@@ -2,6 +2,13 @@
 
 All notable changes to the RBAi CLI (`rbai`, npm package `rbai-cli`).
 
+## 1.7.1 (30 Nov 2026)
+Changed:
+- Following a long answer reads only what changed. When an answer goes on in the background on the server (after
+  about 14 minutes), `rbai ask`, `rbai chat` and `rbai connect` read it every 3 seconds until it ends. They now send
+  what they already have and get back only the parts that changed, instead of the whole answer at every read, which
+  for a long answer was megabytes each time. With a server from before this change they get the whole answer, as
+  before.
 ## 1.7.0 (28 Nov 2026)
 Added:
 - `rbai galaxy ask` asks you before a Galaxy step that cannot be undone: deleting or purging a history, a dataset or a

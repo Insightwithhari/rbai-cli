@@ -1,10 +1,10 @@
-# RBAi CLI reference (rbai 1.7.0)
+# RBAi CLI reference (rbai 1.7.1)
 
 RBAi is a research assistant for the life sciences (https://rbai.thedreamlabinnovations.com). Its command line,
 `rbai` (npm package `rbai-cli`), works in the signed-in user's RBAi account: projects, literature reviews,
 chats with the RBAi assistant, Galaxy, Structure Studio, slides, Report Writer pages, files and Connect.
 
-This reference is generated from the command registry of rbai 1.7.0 (`rbai help reference`), so it matches
+This reference is generated from the command registry of rbai 1.7.1 (`rbai help reference`), so it matches
 that version exactly. Programs can read the same data as JSON with `rbai commands --json`. For how an AI agent
 should use the CLI (sign-in, exit codes, `rbai ask`, recipes), see the agent guide: `rbai help agents`, or
 https://rbai.thedreamlabinnovations.com/docs/cli/agents.md.

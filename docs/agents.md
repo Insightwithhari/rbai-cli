@@ -1,4 +1,4 @@
-# Using the RBAi CLI from an AI agent (rbai 1.7.0)
+# Using the RBAi CLI from an AI agent (rbai 1.7.1)
 
 RBAi is a research assistant for the life sciences, made by The Dream Lab Innovations
 (https://rbai.thedreamlabinnovations.com). It answers biomedical questions with live databases and tools
@@ -16,7 +16,7 @@ JSON. When this guide and the CLI disagree, the CLI wins: it describes the versi
 ## 1. Check that rbai is installed
 
 ```sh
-rbai --version          # 1.7.0 or later
+rbai --version          # 1.7.1 or later
 rbai doctor -o json     # Node, the config folder, the network, the API and the sign-in, each with a fix
 ```
 
