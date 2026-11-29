@@ -300,8 +300,8 @@ If RBAi helped your research, you can cite the CLI. Each version has its own DOI
 **Cite this repository** button, in the right-hand column of this page, gives a citation in APA and BibTeX from
 [CITATION.cff](CITATION.cff). Please cite the version you used, which `rbai --version` prints. For example:
 
-> Chaudhary, H. (2026). *RBAi CLI* (Version 1.6.9) [Computer software]. The Dream Lab Innovations.
-> https://doi.org/10.5281/zenodo.24590546
+> Chaudhary, H. (2026). *RBAi CLI* (Version 1.7.0) [Computer software]. The Dream Lab Innovations.
+> https://doi.org/10.5281/zenodo.24632888
 
 ## Who makes RBAi
 

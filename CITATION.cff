@@ -9,6 +9,9 @@ identifiers:
     value: 10.5281/zenodo.24590545
     description: All versions of the RBAi CLI; it resolves to the newest one.
   - type: doi
+    value: 10.5281/zenodo.24632888
+    description: The RBAi CLI 1.7.0.
+  - type: doi
     value: 10.5281/zenodo.24590546
     description: The RBAi CLI 1.6.9.
 abstract: >-
