@@ -3,11 +3,15 @@ message: If RBAi helped your research, please cite the RBAi CLI as below, with t
 type: software
 title: "RBAi CLI"
 version: "1.7.2"
+date-released: "2026-12-01"
 doi: 10.5281/zenodo.24590545
 identifiers:
   - type: doi
     value: 10.5281/zenodo.24590545
     description: All versions of the RBAi CLI; it resolves to the newest one.
+  - type: doi
+    value: 10.5281/zenodo.24771729
+    description: The RBAi CLI 1.7.2.
   - type: doi
     value: 10.5281/zenodo.24664483
     description: The RBAi CLI 1.7.1.
