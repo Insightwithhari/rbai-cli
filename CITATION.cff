@@ -2,12 +2,15 @@ cff-version: 1.2.0
 message: If RBAi helped your research, please cite the RBAi CLI as below, with the version you used (rbai --version).
 type: software
 title: "RBAi CLI"
-version: "1.7.0"
+version: "1.7.2"
 doi: 10.5281/zenodo.24590545
 identifiers:
   - type: doi
     value: 10.5281/zenodo.24590545
     description: All versions of the RBAi CLI; it resolves to the newest one.
+  - type: doi
+    value: 10.5281/zenodo.24664483
+    description: The RBAi CLI 1.7.1.
   - type: doi
     value: 10.5281/zenodo.24632888
     description: The RBAi CLI 1.7.0.

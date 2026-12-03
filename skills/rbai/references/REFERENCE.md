@@ -1,10 +1,10 @@
-# RBAi CLI reference (rbai 1.7.1)
+# RBAi CLI reference (rbai 1.7.2)
 
 RBAi is a research assistant for the life sciences (https://rbai.thedreamlabinnovations.com). Its command line,
 `rbai` (npm package `rbai-cli`), works in the signed-in user's RBAi account: projects, literature reviews,
 chats with the RBAi assistant, Galaxy, Structure Studio, slides, Report Writer pages, files and Connect.
 
-This reference is generated from the command registry of rbai 1.7.1 (`rbai help reference`), so it matches
+This reference is generated from the command registry of rbai 1.7.2 (`rbai help reference`), so it matches
 that version exactly. Programs can read the same data as JSON with `rbai commands --json`. For how an AI agent
 should use the CLI (sign-in, exit codes, `rbai ask`, recipes), see the agent guide: `rbai help agents`, or
 https://rbai.thedreamlabinnovations.com/docs/cli/agents.md.
@@ -1044,7 +1044,7 @@ Show or set whether your literature reviews read figures (Pro plan and above).
 rbai review figures [state]
 ```
 
-Saved to your account, as Settings → Model & approvals saves it: every review you start after it follows it, in the CLI and the web app alike. Reading figures costs about a third to a half of a review's credits.
+Saved to your account, as Settings → Model & approvals saves it: every review you start after it follows it, in the CLI and the web app alike. Each figure a review reads adds about 2 credits at Low and about 4 at Medium, High and Max, because a High or Max review reads its figures at Medium. In all, figures add about a sixth of a review's credits, and up to about two fifths.
 
 | Argument | Required | Description |
 | --- | --- | --- |

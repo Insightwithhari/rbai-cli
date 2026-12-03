@@ -2,6 +2,30 @@
 
 All notable changes to the RBAi CLI (`rbai`, npm package `rbai-cli`).
 
+## 1.7.2 (1 Dec 2026)
+Changed:
+- Nothing is cut short without a word. Where the CLI shortened text or a list before, it now gives all of it, or says
+  how much it shows and how to see the rest.
+- A message can carry any number of files. The CLI refused a ninth, and the server reads every attachment of a message
+  now. A model that reads fewer images in one message refuses the message with a sentence that names its limit.
+- In local mode, a local tool's output goes to RBAi whole: `local_grep` no longer cuts a long line at 500 characters.
+  An output over the 200,000 characters RBAi takes in one result is saved whole on your computer, and RBAi gets its
+  first part with the file's path and size, so it can read the rest with `local_read` or `local_grep`.
+- Your own tool servers' tool descriptions go whole (they were cut at 2,000 characters). A tool whose input schema is
+  over the 20,000 characters RBAi takes, or that does not fit the 200,000 characters of tool definitions one request
+  takes, is left out, and the CLI says which and why. It was sent as a tool with no parameters.
+- The approval card of a tool server's call says how many lines of its arguments it does not show, and A shows them
+  all above the card, so you never approve a call you could not read. The plain terminal and the browser (`rbai
+  bridge`) show every line.
+- `--query` with `--output tsv` or `--output json` gives every column (TSV kept the first 12). A table shows the
+  columns that fit your terminal and says how many it leaves out.
+- `rbai session list`, `rbai request list` and the project list read every page. `/resume`, `rbai link`'s list and
+  `rbai bridge`'s `/rewind` say how many older items they do not show, and `all` lists every one.
+- `/feedback` sends the whole answer, a tool's error and a background job's start failure are given whole, a Galaxy
+  result says how many outputs it has, and the earlier messages when you resume a chat say how much of each is shown
+  (`/export <file.md>` saves the whole conversation).
+- `rbai review figures` says what reading figures costs, as the web app does: each figure adds about 2 credits at Low
+  and about 4 at Medium, High and Max.
 ## 1.7.1 (30 Nov 2026)
 Changed:
 - Following a long answer reads only what changed. When an answer goes on in the background on the server (after
