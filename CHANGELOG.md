@@ -2,6 +2,27 @@
 
 All notable changes to the RBAi CLI (`rbai`, npm package `rbai-cli`).
 
+## 1.7.3 (6 Dec 2026)
+Added:
+- `rbai share create <session id>` shares a chat by link. Anyone with the link can read the chat as it was when you
+  shared it, with or without an RBAi account, and nobody can change it. Run it again after new messages to update what
+  the link shows. `rbai share list` lists your links, and `rbai share delete <link id>` stops a link at once, for
+  everyone who has it. The files you attached, your memory, your project's files and your credits are never part of a
+  shared chat.
+- `rbai html edit --session <chat id> "<change>"` is Edit with AI for a chat's HTML page, as the web app has it. The
+  model's thinking shows while it works, each step is a line when it ends, and Ctrl-C stops the edit on the server
+  too. The new version is saved in the chat and written here as `<page>-v<n>.html`. A page over 90 KB can be
+  rewritten as well.
+Changed:
+- `--ver <n>` picks a saved version in every command that takes one. Until now `--version <n>` never worked in `rbai
+  figure show`, `rbai figure export`, `rbai figure add-to-page`, `rbai slides download` and `rbai studio download`,
+  because the CLI's own `--version` answered first: it printed the CLI's version and exited 0. `rbai figure edit
+  --base <n>` and `rbai slides upload --from <n>` are `--ver <n>` now as well, so a script that still uses `--base` or
+  `--from` stops with a usage error (exit 2) and needs the new name.
+- The project lists of `rbai link`, `/link` and `/project` read their pages by the server's cursor, as the web's
+  Projects page does, so a project made or deleted while the list is read is no longer listed twice or left out.
+- The help says what the server does now: `rbai structure ask` takes a message of any length (it said at most 8,000
+  characters), and the Settings page is called Model (it said Model & approvals).
 ## 1.7.2 (1 Dec 2026)
 Changed:
 - Nothing is cut short without a word. Where the CLI shortened text or a list before, it now gives all of it, or says

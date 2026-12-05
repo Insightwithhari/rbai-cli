@@ -1,4 +1,4 @@
-# Using the RBAi CLI from an AI agent (rbai 1.7.2)
+# Using the RBAi CLI from an AI agent (rbai 1.7.3)
 
 RBAi is a research assistant for the life sciences, made by The Dream Lab Innovations
 (https://rbai.thedreamlabinnovations.com). It answers biomedical questions with live databases and tools
@@ -16,7 +16,7 @@ JSON. When this guide and the CLI disagree, the CLI wins: it describes the versi
 ## 1. Check that rbai is installed
 
 ```sh
-rbai --version          # 1.7.2 or later
+rbai --version          # 1.7.3 or later
 rbai doctor -o json     # Node, the config folder, the network, the API and the sign-in, each with a fix
 ```
 
@@ -56,7 +56,7 @@ rbai auth status -o json        # exit 0: signed in (account, plan, profile); ex
 4. `--query '<JMESPath>'` picks fields before printing: `rbai project list -o json --query "[].{id: id, title: title}"`.
 5. Deletes, clears and removals are destructive. With `--no-input` they fail with exit 2 unless you add
    `--yes`. Add `--yes` only after the user has confirmed that exact deletion in this conversation.
-   Destructive commands: `rbai project delete`, `rbai session delete`, `rbai source delete`, `rbai studio delete`, `rbai slides delete`, `rbai library delete`, `rbai job delete`, `rbai figure delete`, `rbai manuscript delete`, `rbai manuscript member remove`, `rbai galaxy key delete`, `rbai connect delete`, `rbai connect clear`, `rbai request delete`, `rbai skill delete`, `rbai connection remove`, `rbai key delete`, `rbai notification delete`, `rbai memory delete-file`, `rbai memory delete`, `rbai memory clear`, `rbai memory project clear`, `rbai config profile delete`.
+   Destructive commands: `rbai project delete`, `rbai session delete`, `rbai share delete`, `rbai source delete`, `rbai studio delete`, `rbai slides delete`, `rbai library delete`, `rbai job delete`, `rbai figure delete`, `rbai manuscript delete`, `rbai manuscript member remove`, `rbai galaxy key delete`, `rbai connect delete`, `rbai connect clear`, `rbai request delete`, `rbai skill delete`, `rbai connection remove`, `rbai key delete`, `rbai notification delete`, `rbai memory delete-file`, `rbai memory delete`, `rbai memory clear`, `rbai memory project clear`, `rbai config profile delete`.
 6. Long work (reviews, figures, slides, Studio outputs, co-author tasks, sources being read) returns an id
    at once. Add `--wait` to block until it ends (exit 1 if it failed or was cancelled), or poll
    `rbai <noun> show <id> -o json` every 30 to 60 seconds. Never poll in a tight loop.
@@ -186,6 +186,7 @@ These commands spend the user's RBAi credits (or a monthly allowance first, then
 - `rbai figure edit`: Ask for a change: draws a new version (uses the month's drawings or credits)
 - `rbai figure retry`: Draw a failed figure again
 - `rbai plot edit`: Change a chat's figure with AI: the model rewrites its program, the sandbox runs it, the model checks the figure, and it is saved (uses credits)
+- `rbai html edit`: Change a chat's page with AI: the model edits the page, the new version is saved in the chat and here (uses credits)
 - `rbai coauthor ask`: Ask the co-author to write in a page (uses credits)
 - `rbai galaxy ask`: Give the Galaxy agent a task; live steps on stderr, the answer on stdout (uses credits)
 - `rbai galaxy chat`: Chat with the Galaxy agent in the terminal (uses credits)

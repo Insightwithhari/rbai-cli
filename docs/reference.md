@@ -1,10 +1,10 @@
-# RBAi CLI reference (rbai 1.7.2)
+# RBAi CLI reference (rbai 1.7.3)
 
 RBAi is a research assistant for the life sciences (https://rbai.thedreamlabinnovations.com). Its command line,
 `rbai` (npm package `rbai-cli`), works in the signed-in user's RBAi account: projects, literature reviews,
 chats with the RBAi assistant, Galaxy, Structure Studio, slides, Report Writer pages, files and Connect.
 
-This reference is generated from the command registry of rbai 1.7.2 (`rbai help reference`), so it matches
+This reference is generated from the command registry of rbai 1.7.3 (`rbai help reference`), so it matches
 that version exactly. Programs can read the same data as JSON with `rbai commands --json`. For how an AI agent
 should use the CLI (sign-in, exit codes, `rbai ask`, recipes), see the agent guide: `rbai help agents`, or
 https://rbai.thedreamlabinnovations.com/docs/cli/agents.md.
@@ -116,6 +116,7 @@ These spend the user's RBAi credits (or a monthly allowance first, then credits)
 - `rbai figure edit`: Ask for a change: draws a new version (uses the month's drawings or credits)
 - `rbai figure retry`: Draw a failed figure again
 - `rbai plot edit`: Change a chat's figure with AI: the model rewrites its program, the sandbox runs it, the model checks the figure, and it is saved (uses credits)
+- `rbai html edit`: Change a chat's page with AI: the model edits the page, the new version is saved in the chat and here (uses credits)
 - `rbai coauthor ask`: Ask the co-author to write in a page (uses credits)
 - `rbai galaxy ask`: Give the Galaxy agent a task; live steps on stderr, the answer on stdout (uses credits)
 - `rbai galaxy chat`: Chat with the Galaxy agent in the terminal (uses credits)
@@ -125,7 +126,7 @@ These spend the user's RBAi credits (or a monthly allowance first, then credits)
 
 ## Commands
 
-207 commands. Each lists its synopsis, arguments, flags (type and default), whether it needs a key,
+211 commands. Each lists its synopsis, arguments, flags (type and default), whether it needs a key,
 changes data, spends credits or can wait, what `-o json` returns where the shape is fixed by the CLI, its MCP tool,
 and examples. Exit codes are the table above for every command; `--wait` commands exit 1 when the work ends failed.
 
@@ -140,6 +141,7 @@ and examples. Exit codes are the table above for every command; `--wait` command
 - [rbai unlink](#cmd-unlink)
 - **rbai review**: [list](#cmd-review-list), [show](#cmd-review-show), [create](#cmd-review-create), [watch](#cmd-review-watch), [cancel](#cmd-review-cancel), [export](#cmd-review-export), [ask](#cmd-review-ask), [conversation](#cmd-review-conversation), [figures](#cmd-review-figures), [open](#cmd-review-open)
 - **rbai session**: [list](#cmd-session-list), [show](#cmd-session-show), [export](#cmd-session-export), [rename](#cmd-session-rename), [delete](#cmd-session-delete), [open](#cmd-session-open), [file](#cmd-session-file), [save](#cmd-session-save), [wait](#cmd-session-wait)
+- **rbai share**: [create](#cmd-share-create), [list](#cmd-share-list), [delete](#cmd-share-delete)
 - **rbai source**: [list](#cmd-source-list), [show](#cmd-source-show), [add](#cmd-source-add), [passages](#cmd-source-passages), [download](#cmd-source-download), [retry](#cmd-source-retry), [delete](#cmd-source-delete)
 - **rbai studio**: [list](#cmd-studio-list), [show](#cmd-studio-show), [create](#cmd-studio-create), [retry](#cmd-studio-retry), [download](#cmd-studio-download), [delete](#cmd-studio-delete), [templates](#cmd-studio-templates)
 - **rbai slides**: [list](#cmd-slides-list), [show](#cmd-slides-show), [create](#cmd-slides-create), [edit](#cmd-slides-edit), [stop](#cmd-slides-stop), [download](#cmd-slides-download), [upload](#cmd-slides-upload), [restore](#cmd-slides-restore), [rename](#cmd-slides-rename), [delete](#cmd-slides-delete)
@@ -149,6 +151,7 @@ and examples. Exit codes are the table above for every command; `--wait` command
 - **rbai job**: [list](#cmd-job-list), [show](#cmd-job-show), [watch](#cmd-job-watch), [cancel](#cmd-job-cancel), [delete](#cmd-job-delete), [pause](#cmd-job-pause), [resume](#cmd-job-resume), [download](#cmd-job-download)
 - **rbai figure**: [list](#cmd-figure-list), [show](#cmd-figure-show), [create](#cmd-figure-create), [edit](#cmd-figure-edit), [retry](#cmd-figure-retry), [restore](#cmd-figure-restore), [export](#cmd-figure-export), [add-to-page](#cmd-figure-add-to-page), [delete](#cmd-figure-delete)
 - **rbai plot**: [edit](#cmd-plot-edit)
+- **rbai html**: [edit](#cmd-html-edit)
 - **rbai manuscript**: [list](#cmd-manuscript-list), [show](#cmd-manuscript-show), [append](#cmd-manuscript-append), [export](#cmd-manuscript-export), [delete](#cmd-manuscript-delete), [history](#cmd-manuscript-history), [open](#cmd-manuscript-open), [member list](#cmd-manuscript-member-list), [member add](#cmd-manuscript-member-add), [member update](#cmd-manuscript-member-update), [member remove](#cmd-manuscript-member-remove)
 - **rbai coauthor**: [ask](#cmd-coauthor-ask), [list](#cmd-coauthor-list), [show](#cmd-coauthor-show), [cancel](#cmd-coauthor-cancel)
 - **rbai galaxy**: [ask](#cmd-galaxy-ask), [chat](#cmd-galaxy-chat), [jobs](#cmd-galaxy-jobs), [histories](#cmd-galaxy-histories), [datasets](#cmd-galaxy-datasets), [download](#cmd-galaxy-download), [workflows](#cmd-galaxy-workflows), [test](#cmd-galaxy-test), [key set](#cmd-galaxy-key-set), [key list](#cmd-galaxy-key-list), [key use](#cmd-galaxy-key-use), [key delete](#cmd-galaxy-key-delete)
@@ -1044,7 +1047,7 @@ Show or set whether your literature reviews read figures (Pro plan and above).
 rbai review figures [state]
 ```
 
-Saved to your account, as Settings → Model & approvals saves it: every review you start after it follows it, in the CLI and the web app alike. Each figure a review reads adds about 2 credits at Low and about 4 at Medium, High and Max, because a High or Max review reads its figures at Medium. In all, figures add about a sixth of a review's credits, and up to about two fifths.
+Saved to your account, as Settings → Model saves it: every review you start after it follows it, in the CLI and the web app alike. Each figure a review reads adds about 2 credits at Low and about 4 at Medium, High and Max, because a High or Max review reads its figures at Medium. In all, figures add about a sixth of a review's credits, and up to about two fifths.
 
 | Argument | Required | Description |
 | --- | --- | --- |
@@ -1327,6 +1330,90 @@ rbai session wait <id> [flags]
 ```sh
 rbai session wait <id>   # After an `rbai ask` that started a background agent or job
 rbai session wait <id> --minutes 120 -o json
+```
+
+## rbai share
+
+Share a chat by link, so anyone can read it: create or update, list, delete.
+
+<a id="cmd-share-create"></a>
+
+### rbai share create
+
+Share a chat by link, or update its link to show the chat as it is now.
+
+```text
+rbai share create <session>
+```
+
+Aliases: `rbai share link`, `rbai share update`.
+
+| Argument | Required | Description |
+| --- | --- | --- |
+| `<session>` | yes | Session id (`rbai session list`) |
+
+- Sign-in: needs a key (`rbai auth login` or RBAI_API_KEY).
+- Changes: creates or changes data.
+- Credits: none.
+- `-o json`: {link: {id, url, title, chatId, chatTitle, messages, createdAt, updatedAt}, created}.
+- MCP: `rbai_share_create` with `rbai mcp serve --tools share`.
+
+```sh
+rbai share create <session id>   # Prints the link. Run it again after new messages to update what the link shows
+rbai share create <session id> -o json --query link.url
+```
+
+<a id="cmd-share-list"></a>
+
+### rbai share list
+
+List the chats you shared by link.
+
+```text
+rbai share list [flags]
+```
+
+Aliases: `rbai share ls`.
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--session <id>` | string |  | Only this chat's link |
+
+- Sign-in: needs a key (`rbai auth login` or RBAI_API_KEY).
+- Changes: read-only.
+- Credits: none.
+- `-o json`: [{id, url, title, chatId, chatTitle, messages, createdAt, updatedAt}].
+- MCP: `rbai_share_list`, served by `rbai mcp serve` by default.
+
+```sh
+rbai share list
+rbai share list --session <session id> -o json
+```
+
+<a id="cmd-share-delete"></a>
+
+### rbai share delete
+
+Delete a shared link: it stops opening at once, for everyone who has it.
+
+```text
+rbai share delete <id>
+```
+
+Aliases: `rbai share rm`.
+
+| Argument | Required | Description |
+| --- | --- | --- |
+| `<id>` | yes | Link id (`rbai share list`) |
+
+- Sign-in: needs a key (`rbai auth login` or RBAI_API_KEY).
+- Changes: **destructive**: deletes or irreversibly changes data; asks first, and needs `--yes` with `--no-input` or without a terminal.
+- Credits: none.
+- MCP: `rbai_share_delete` with `rbai mcp serve --tools share` `--allow-destructive`.
+
+```sh
+rbai share delete <link id>
+rbai share delete <link id> --yes
 ```
 
 ## rbai source
@@ -1662,7 +1749,7 @@ rbai studio download <project> <note> [flags]
 
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
-| `--version <n>` | number |  | A version (default: the current one) |
+| `--ver <n>` | number |  | The version to download (default: the current one) |
 | `--dest <path>` | string |  | Where to write it (default: <id>.pptx) |
 
 - Sign-in: needs a key (`rbai auth login` or RBAI_API_KEY).
@@ -1866,7 +1953,7 @@ rbai slides stop <id>
 
 ### rbai slides download
 
-Download a presentation as .pptx (the current version, or --version).
+Download a presentation as .pptx (the current version, or --ver).
 
 ```text
 rbai slides download <id> [flags]
@@ -1878,7 +1965,7 @@ rbai slides download <id> [flags]
 
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
-| `--version <n>` | number |  | A version (default: the current one) |
+| `--ver <n>` | number |  | The version to download (default: the current one) |
 | `--dest <path>` | string |  | Where to write it (default: <id>.pptx; - for stdout) |
 
 - Sign-in: needs a key (`rbai auth login` or RBAI_API_KEY).
@@ -1897,12 +1984,12 @@ rbai slides download <id> --dest talk.pptx
 Save a .pptx you edited (in PowerPoint) as the presentation's next version.
 
 ```text
-rbai slides upload <id> <file> --from <version>
+rbai slides upload <id> <file> --ver <n>
 ```
 
 Aliases: `rbai slides save`.
 
---from is the version you downloaded; the server refuses (409) when a newer one exists, so nothing is silently undone. At most 4 MB.
+--ver is the version you downloaded; the server refuses (409) when a newer one exists, so nothing is silently undone. At most 4 MB.
 
 | Argument | Required | Description |
 | --- | --- | --- |
@@ -1911,7 +1998,7 @@ Aliases: `rbai slides save`.
 
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
-| `--from <version>` | number | required | The version the file was downloaded from (`rbai slides show`) |
+| `--ver <n>` | number | required | The version the file was downloaded from (`rbai slides show`) |
 
 - Sign-in: needs a key (`rbai auth login` or RBAI_API_KEY).
 - Changes: creates or changes data.
@@ -1919,7 +2006,7 @@ Aliases: `rbai slides save`.
 - MCP: `rbai_slides_upload` with `rbai mcp serve --tools slides`.
 
 ```sh
-rbai slides upload <id> talk.pptx --from 3
+rbai slides upload <id> talk.pptx --ver 3
 ```
 
 <a id="cmd-slides-restore"></a>
@@ -2043,7 +2130,7 @@ Streams the turn's Work log on stderr and its reply on stdout. Ctrl-C stops the 
 | --- | --- | --- |
 | `<conversation>` | yes | The chat's id |
 | `<anchor>` | yes | The tool call that showed the structure |
-| `<message...>` | yes | What to do (at most 8,000 characters) |
+| `<message...>` | yes | What to do |
 
 - Sign-in: needs a key (`rbai auth login` or RBAI_API_KEY).
 - Changes: creates or changes data.
@@ -2470,7 +2557,7 @@ rbai figure list --source-type review --source <review id>
 
 ### rbai figure show
 
-Show a figure (or one version with --version).
+Show a figure (or one version with --ver).
 
 ```text
 rbai figure show <id> [flags]
@@ -2484,7 +2571,7 @@ Aliases: `rbai figure view`, `rbai figure get`.
 
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
-| `--version <n>` | number |  | A version number |
+| `--ver <n>` | number |  | The version to show (default: the figure, with its current version) |
 
 - Sign-in: needs a key (`rbai auth login` or RBAI_API_KEY).
 - Changes: read-only.
@@ -2493,7 +2580,7 @@ Aliases: `rbai figure view`, `rbai figure get`.
 
 ```sh
 rbai figure show <id>
-rbai figure show <id> --version 2 -o json
+rbai figure show <id> --ver 2 -o json
 ```
 
 <a id="cmd-figure-create"></a>
@@ -2542,7 +2629,7 @@ rbai figure edit <id> <instruction...> [flags]
 
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
-| `--base <n>` | number |  | The version to start from (default: the current one) |
+| `--ver <n>` | number |  | The version to start from (default: the current one) |
 | `--use-credits` | boolean |  | Pay with credits when this month's drawings are used up |
 | `-w, --wait` | boolean |  | Wait until the drawing is ready |
 
@@ -2628,7 +2715,7 @@ Aliases: `rbai figure download`.
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
 | `--format <value>` | string: png, pdf | `png` | File format |
-| `--version <n>` | number |  | Version (default: the current one) |
+| `--ver <n>` | number |  | The version to export (default: the current one) |
 | `--dest <path>` | string |  | Where to write it (default: <id>-v<n>.<format>; - for stdout) |
 
 - Sign-in: needs a key (`rbai auth login` or RBAI_API_KEY).
@@ -2638,7 +2725,7 @@ Aliases: `rbai figure download`.
 
 ```sh
 rbai figure export <id> --format pdf
-rbai figure export <id> --version 1 --dest abstract.png
+rbai figure export <id> --ver 1 --dest abstract.png
 ```
 
 <a id="cmd-figure-add-to-page"></a>
@@ -2658,7 +2745,7 @@ rbai figure add-to-page <id> <page> [flags]
 
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
-| `--version <n>` | number |  | Version (default: the current one) |
+| `--ver <n>` | number |  | The version to add (default: the current one) |
 
 - Sign-in: needs a key (`rbai auth login` or RBAI_API_KEY).
 - Changes: creates or changes data.
@@ -2732,6 +2819,45 @@ The figure is the newest one an answer of the chat drew (in Python, or with a sc
 rbai plot edit --session <chat id> "Use a log scale on the y-axis and colour lung red"
 rbai plot edit --session <chat id> --figure ace2_tpm_boxplot.png "Larger axis labels" --effort low
 rbai plot edit --session <chat id> --code ace2_tpm_boxplot-edit.py "Remove the top and right spines"   # Start from an earlier edit
+```
+
+## rbai html
+
+Edit a chat's HTML page with AI (Edit with AI), with the model's thinking as it works.
+
+<a id="cmd-html-edit"></a>
+
+### rbai html edit
+
+Change a chat's page with AI: the model edits the page, the new version is saved in the chat and here (uses credits).
+
+```text
+rbai html edit <request...> --session <id> [flags]
+```
+
+The page is the newest one an answer of the chat made, or the one --page names (its id, title or file name). The edit starts from the page's newest version, or --ver. The model changes only what the request names: a small change is applied as a patch, and a change to most of the page rewrites it. The new version is saved in the chat, as the web's Edit with AI saves it, and its HTML is written here (default <page>-v<n>.html). The model's thinking shows while it works, with no time or size limit: an edit stops only when nothing, not even the server's heartbeat, arrives for 60 s. Ctrl-C stops the edit on the server too.
+
+| Argument | Required | Description |
+| --- | --- | --- |
+| `<request...>` | yes | What to change |
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--session <id>` | string | required | The chat whose page to edit (`rbai session list`) |
+| `--page <id or title>` | string |  | The page to edit (default: the newest page) |
+| `--ver <n>` | number |  | The version to start from (default: the newest) |
+| `--effort <level>` | string: low, medium, high, max |  | Thinking effort for this edit (default: the one saved in your account) |
+| `--dest <path>` | string |  | Where to write the new version's HTML (default: <page>-v<n>.html here; - for stdout) |
+
+- Sign-in: needs a key (`rbai auth login` or RBAI_API_KEY).
+- Changes: creates or changes data.
+- Credits: **spends credits** (or the month's allowance, then credits).
+- `-o json`: {sessionId, page: {id, title}, request, version: {n, base, mode}, file, bytes, link, usage: {creditTokens, credits, …}}.
+- MCP: not an MCP tool.
+
+```sh
+rbai html edit --session <chat id> "Make the heading dark green and add a legend to the chart"
+rbai html edit --session <chat id> --page "TP53 dashboard" --ver 2 "Sort the table by p-value" --effort low
 ```
 
 ## rbai manuscript
@@ -4329,7 +4455,7 @@ rbai connection health mylab
 
 ## rbai model
 
-The model your work runs on (Settings → Model & approvals).
+The model your work runs on (Settings → Model).
 
 <a id="cmd-model-list"></a>
 
@@ -4343,7 +4469,7 @@ rbai model list
 
 Aliases: `rbai model ls`, `rbai model show`.
 
-The server picks the model of every answer: the app's model, or the one you chose in Settings → Model & approvals among the models your plan includes. The table says which plans include each model and whether yours does. With -o json or yaml: {model, choices, available, plans, mayChoose, surfaces}: available, the models your plan may choose; plans, the plans that include each other model; surfaces, the model each part of the app runs on for you.
+The server picks the model of every answer: the app's model, or the one you chose in Settings → Model among the models your plan includes. The table says which plans include each model and whether yours does. With -o json or yaml: {model, choices, available, plans, mayChoose, surfaces}: available, the models your plan may choose; plans, the plans that include each other model; surfaces, the model each part of the app runs on for you.
 
 - Sign-in: needs a key (`rbai auth login` or RBAI_API_KEY).
 - Changes: read-only.
@@ -4359,7 +4485,7 @@ rbai model list -o json --query surfaces.chat   # The model rbai ask and rbai ch
 
 ### rbai model set
 
-Choose the model your work runs on, among the ones your plan includes (Settings → Model & approvals).
+Choose the model your work runs on, among the ones your plan includes (Settings → Model).
 
 ```text
 rbai model set <id>

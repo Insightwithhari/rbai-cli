@@ -4,11 +4,11 @@ description: "Drive RBAi, the research assistant for the life sciences, through 
 license: "Proprietary. Use with an RBAi account under the RBAi Terms of Service: https://rbai.thedreamlabinnovations.com/terms"
 compatibility: "Needs the rbai command (the installer at cli.thedreamlabinnovations.com, or npm install -g rbai-cli with Node.js 22 or later), network access to rbai.thedreamlabinnovations.com and a signed-in RBAi account"
 metadata:
-  version: "1.7.2"
+  version: "1.7.3"
   homepage: "https://rbai.thedreamlabinnovations.com/docs/cli-access"
 ---
 
-# Using the RBAi CLI from an AI agent (rbai 1.7.2)
+# Using the RBAi CLI from an AI agent (rbai 1.7.3)
 
 RBAi is a research assistant for the life sciences, made by The Dream Lab Innovations
 (https://rbai.thedreamlabinnovations.com). It answers biomedical questions with live databases and tools
@@ -26,7 +26,7 @@ JSON. When this guide and the CLI disagree, the CLI wins: it describes the versi
 ## 1. Check that rbai is installed
 
 ```sh
-rbai --version          # 1.7.2 or later
+rbai --version          # 1.7.3 or later
 rbai doctor -o json     # Node, the config folder, the network, the API and the sign-in, each with a fix
 ```
 
@@ -66,7 +66,7 @@ rbai auth status -o json        # exit 0: signed in (account, plan, profile); ex
 4. `--query '<JMESPath>'` picks fields before printing: `rbai project list -o json --query "[].{id: id, title: title}"`.
 5. Deletes, clears and removals are destructive. With `--no-input` they fail with exit 2 unless you add
    `--yes`. Add `--yes` only after the user has confirmed that exact deletion in this conversation.
-   Destructive commands: `rbai project delete`, `rbai session delete`, `rbai source delete`, `rbai studio delete`, `rbai slides delete`, `rbai library delete`, `rbai job delete`, `rbai figure delete`, `rbai manuscript delete`, `rbai manuscript member remove`, `rbai galaxy key delete`, `rbai connect delete`, `rbai connect clear`, `rbai request delete`, `rbai skill delete`, `rbai connection remove`, `rbai key delete`, `rbai notification delete`, `rbai memory delete-file`, `rbai memory delete`, `rbai memory clear`, `rbai memory project clear`, `rbai config profile delete`.
+   Destructive commands: `rbai project delete`, `rbai session delete`, `rbai share delete`, `rbai source delete`, `rbai studio delete`, `rbai slides delete`, `rbai library delete`, `rbai job delete`, `rbai figure delete`, `rbai manuscript delete`, `rbai manuscript member remove`, `rbai galaxy key delete`, `rbai connect delete`, `rbai connect clear`, `rbai request delete`, `rbai skill delete`, `rbai connection remove`, `rbai key delete`, `rbai notification delete`, `rbai memory delete-file`, `rbai memory delete`, `rbai memory clear`, `rbai memory project clear`, `rbai config profile delete`.
 6. Long work (reviews, figures, slides, Studio outputs, co-author tasks, sources being read) returns an id
    at once. Add `--wait` to block until it ends (exit 1 if it failed or was cancelled), or poll
    `rbai <noun> show <id> -o json` every 30 to 60 seconds. Never poll in a tight loop.
@@ -196,6 +196,7 @@ These commands spend the user's RBAi credits (or a monthly allowance first, then
 - `rbai figure edit`: Ask for a change: draws a new version (uses the month's drawings or credits)
 - `rbai figure retry`: Draw a failed figure again
 - `rbai plot edit`: Change a chat's figure with AI: the model rewrites its program, the sandbox runs it, the model checks the figure, and it is saved (uses credits)
+- `rbai html edit`: Change a chat's page with AI: the model edits the page, the new version is saved in the chat and here (uses credits)
 - `rbai coauthor ask`: Ask the co-author to write in a page (uses credits)
 - `rbai galaxy ask`: Give the Galaxy agent a task; live steps on stderr, the answer on stdout (uses credits)
 - `rbai galaxy chat`: Chat with the Galaxy agent in the terminal (uses credits)
@@ -258,6 +259,7 @@ can, and more.
 - `rbai unlink`: Remove this folder's project link (.rbai/project.json)
 - `rbai review` list, show, create, watch, cancel, export, ask, conversation, figures, open: Literature reviews: start, follow, read, ask
 - `rbai session` list, show, export, rename, delete, open, file, save, wait: Chat sessions: list, read, export, rename, delete, their files, and replies to background work (talk with `rbai chat`)
+- `rbai share` create, list, delete: Share a chat by link, so anyone can read it: create or update, list, delete
 - `rbai source` list, show, add, passages, download, retry, delete: A project's sources: files, papers, web pages, text
 - `rbai studio` list, show, create, retry, download, delete, templates: A project's Studio outputs: briefs, tables, presentations
 - `rbai slides` list, show, create, edit, stop, download, upload, restore, rename, delete: Presentations: make, build with AI, download, upload, versions
@@ -267,6 +269,7 @@ can, and more.
 - `rbai job` list, show, watch, cancel, delete, pause, resume, download: Long-running jobs on the server: list, watch, cancel, download outputs
 - `rbai figure` list, show, create, edit, retry, restore, export, add-to-page, delete: Figures and graphical abstracts: draw, edit, export
 - `rbai plot` edit: Edit a chat's Python figure with AI (Edit with AI), with the model's thinking as it works
+- `rbai html` edit: Edit a chat's HTML page with AI (Edit with AI), with the model's thinking as it works
 - `rbai manuscript` list, show, append, export, delete, history, open, member list, member add, member update, member remove: Report Writer pages: list, read, append, share, history
 - `rbai coauthor` ask, list, show, cancel: The co-author agent that writes in Report Writer pages
 - `rbai galaxy` ask, chat, jobs, histories, datasets, download, workflows, test, key set, key list, key use, key delete: The Galaxy agent, your Galaxy key, histories, datasets and tracked jobs
@@ -277,7 +280,7 @@ can, and more.
 - `rbai skill` list, show, create, update, delete, preview: Skills: expert procedures the assistant follows
 - `rbai tool` list, search, show, run, schemas: Biomedical tools and database schemas: list, search, run
 - `rbai connection` list, add, remove, reconnect, health: External MCP servers the assistant can use (Settings → Connectors)
-- `rbai model` list, set: The model your work runs on (Settings → Model & approvals)
+- `rbai model` list, set: The model your work runs on (Settings → Model)
 - `rbai mcp` serve, config, tools: Use RBAi from MCP clients: serve, config snippets, tool list
 - `rbai agent-skill`: Teach the AI agent in your IDE to use rbai: skills, plugins and extensions (Claude Code, Kiro, Cursor, Codex, VS Code, Gemini)
 - `rbai login`: Sign in through the browser, or with an API key (= rbai auth login)
