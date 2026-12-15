@@ -16,6 +16,9 @@ identifiers:
     value: 10.5281/zenodo.25225440
     description: The RBAi CLI 1.7.4.
   - type: doi
+    value: 10.5281/zenodo.25227191
+    description: The RBAi CLI 1.7.5.
+  - type: doi
     value: 10.5281/zenodo.24771729
     description: The RBAi CLI 1.7.2.
   - type: doi
