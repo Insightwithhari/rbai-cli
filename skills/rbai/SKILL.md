@@ -4,11 +4,11 @@ description: "Drive RBAi, the research assistant for the life sciences, through 
 license: "Proprietary. Use with an RBAi account under the RBAi Terms of Service: https://rbai.thedreamlabinnovations.com/terms"
 compatibility: "Needs the rbai command (the installer at cli.thedreamlabinnovations.com, or npm install -g rbai-cli with Node.js 22 or later), network access to rbai.thedreamlabinnovations.com and a signed-in RBAi account"
 metadata:
-  version: "1.7.3"
+  version: "1.7.4"
   homepage: "https://rbai.thedreamlabinnovations.com/docs/cli-access"
 ---
 
-# Using the RBAi CLI from an AI agent (rbai 1.7.3)
+# Using the RBAi CLI from an AI agent (rbai 1.7.4)
 
 RBAi is a research assistant for the life sciences, made by The Dream Lab Innovations
 (https://rbai.thedreamlabinnovations.com). It answers biomedical questions with live databases and tools
@@ -26,7 +26,7 @@ JSON. When this guide and the CLI disagree, the CLI wins: it describes the versi
 ## 1. Check that rbai is installed
 
 ```sh
-rbai --version          # 1.7.3 or later
+rbai --version          # 1.7.4 or later
 rbai doctor -o json     # Node, the config folder, the network, the API and the sign-in, each with a fix
 ```
 
@@ -193,10 +193,11 @@ These commands spend the user's RBAi credits (or a monthly allowance first, then
 - `rbai slides edit`: Ask the AI to change a presentation (uses credits)
 - `rbai structure ask`: Edit with AI: ask Structure Studio to change, analyse or render a structure (uses credits)
 - `rbai figure create`: Draw a figure from a review, a project or a page (uses the month's drawings or credits)
-- `rbai figure edit`: Ask for a change: draws a new version (uses the month's drawings or credits)
+- `rbai figure edit`: Edit with AI on a drawn figure: draws a new version (uses the month's drawings or credits; a chat's plot is `rbai plot edit`)
 - `rbai figure retry`: Draw a failed figure again
-- `rbai plot edit`: Change a chat's figure with AI: the model rewrites its program, the sandbox runs it, the model checks the figure, and it is saved (uses credits)
+- `rbai plot edit`: Change a chat's plot with AI (a figure an answer drew with code): the model rewrites its program, the sandbox runs it, the model checks the plot, and it is saved (uses credits)
 - `rbai html edit`: Change a chat's page with AI: the model edits the page, the new version is saved in the chat and here (uses credits)
+- `rbai pymol edit`: Change a chat's PyMOL render with AI: the model rewrites its PyMOL script and PyMOL draws it again (uses credits)
 - `rbai coauthor ask`: Ask the co-author to write in a page (uses credits)
 - `rbai galaxy ask`: Give the Galaxy agent a task; live steps on stderr, the answer on stdout (uses credits)
 - `rbai galaxy chat`: Chat with the Galaxy agent in the terminal (uses credits)
@@ -263,13 +264,14 @@ can, and more.
 - `rbai source` list, show, add, passages, download, retry, delete: A project's sources: files, papers, web pages, text
 - `rbai studio` list, show, create, retry, download, delete, templates: A project's Studio outputs: briefs, tables, presentations
 - `rbai slides` list, show, create, edit, stop, download, upload, restore, rename, delete: Presentations: make, build with AI, download, upload, versions
-- `rbai structure` show, ask, download: Structure Studio: Edit with AI on a chat's 3D structure, its versions and files
+- `rbai structure` show, ask, download: Structure Studio: Edit with AI on a chat's 3D structure, its versions and files; in the chat: /edit <n> <change>
 - `rbai file` list, upload: Storage use and uploads
 - `rbai library` list, download, delete: Your PDF library
 - `rbai job` list, show, watch, cancel, delete, pause, resume, download: Long-running jobs on the server: list, watch, cancel, download outputs
-- `rbai figure` list, show, create, edit, retry, restore, export, add-to-page, delete: Figures and graphical abstracts: draw, edit, export
-- `rbai plot` edit: Edit a chat's Python figure with AI (Edit with AI), with the model's thinking as it works
-- `rbai html` edit: Edit a chat's HTML page with AI (Edit with AI), with the model's thinking as it works
+- `rbai figure` list, show, create, edit, retry, restore, export, add-to-page, delete: Drawn figures and graphical abstracts of a review, project or page: draw, edit with AI, export (a chat's plots: rbai plot)
+- `rbai plot` edit: Edit with AI on a chat's plot (Python, R or another script), with the model's thinking; in the chat: /edit <n> <change>
+- `rbai html` edit: Edit with AI on a chat's HTML page, with the model's thinking; in the chat: /edit <n> <change>
+- `rbai pymol` edit: Edit with AI on a chat's PyMOL render, with the model's thinking; in the chat: /edit <n> <change>
 - `rbai manuscript` list, show, append, export, delete, history, open, member list, member add, member update, member remove: Report Writer pages: list, read, append, share, history
 - `rbai coauthor` ask, list, show, cancel: The co-author agent that writes in Report Writer pages
 - `rbai galaxy` ask, chat, jobs, histories, datasets, download, workflows, test, key set, key list, key use, key delete: The Galaxy agent, your Galaxy key, histories, datasets and tracked jobs

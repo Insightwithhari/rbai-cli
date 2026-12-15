@@ -2,6 +2,30 @@
 
 All notable changes to the RBAi CLI (`rbai`, npm package `rbai-cli`).
 
+## 1.7.4 (15 Dec 2026)
+Added:
+- Edit with AI in the chat, where the item is. In `rbai` and `rbai chat`, each plot, PyMOL render and HTML page an
+  answer shows, and each structure, has "Edit with AI: /edit <n> <change>" under it, as the web app shows its button on
+  each one. `/edit` with no change lists what can be edited, and `/structure <n>` shows a structure's saved versions. The model's
+  thinking and the step running now show on the chat's status line, each finished step is a line, and Esc or Ctrl-C
+  stops the edit on the server too. At the end the chat names the new version's file here, and its link in the chat
+  where the server keeps one (a plot's sandbox file, a page's version). The next `/edit`
+  of the same item starts from that new version, as on the web. The chat's `/help` lists `/edit`.
+- `rbai pymol edit --session <chat id> "<change>"` is Edit with AI for a PyMOL render an answer showed, which only the
+  web app had. The model rewrites the render's PyMOL script and PyMOL draws it again with the same structure. The new
+  image is written here with a `<name>.pymol.json` record beside it, and `--code <that record>` starts the next edit
+  from it.
+Fixed:
+- In the chat, Esc and Ctrl-C now stop every Edit with AI on the server. Before, the chat
+  took the keys and the command never heard them, so the model call ran on to its end and was charged.
+Changed:
+- The help says which is which: `rbai plot` is Edit with AI on a chat's plot (a figure an answer drew with code), and
+  `rbai figure` is drawn figures and graphical abstracts of a review, project or page. `rbai --help` and each group's
+  help name the chat's `/edit` too.
+- In the chat, `/files` numbers the structures an answer shows together with its files and figures, so `/edit <n>`
+  takes any of them. `/structure <n>` uses the same numbers, and `/download <n>` of a structure says how to save it.
+- Through `rbai mcp serve`, `rbai_figure_show` takes `ver`, as the command takes `--ver` since 1.7.3. A saved call with
+  `version` gets "Unknown argument(s): version."
 ## 1.7.3 (6 Dec 2026)
 Added:
 - `rbai share create <session id>` shares a chat by link. Anyone with the link can read the chat as it was when you

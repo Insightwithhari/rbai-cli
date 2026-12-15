@@ -1,10 +1,10 @@
-# RBAi CLI reference (rbai 1.7.3)
+# RBAi CLI reference (rbai 1.7.4)
 
 RBAi is a research assistant for the life sciences (https://rbai.thedreamlabinnovations.com). Its command line,
 `rbai` (npm package `rbai-cli`), works in the signed-in user's RBAi account: projects, literature reviews,
 chats with the RBAi assistant, Galaxy, Structure Studio, slides, Report Writer pages, files and Connect.
 
-This reference is generated from the command registry of rbai 1.7.3 (`rbai help reference`), so it matches
+This reference is generated from the command registry of rbai 1.7.4 (`rbai help reference`), so it matches
 that version exactly. Programs can read the same data as JSON with `rbai commands --json`. For how an AI agent
 should use the CLI (sign-in, exit codes, `rbai ask`, recipes), see the agent guide: `rbai help agents`, or
 https://rbai.thedreamlabinnovations.com/docs/cli/agents.md.
@@ -113,10 +113,11 @@ These spend the user's RBAi credits (or a monthly allowance first, then credits)
 - `rbai slides edit`: Ask the AI to change a presentation (uses credits)
 - `rbai structure ask`: Edit with AI: ask Structure Studio to change, analyse or render a structure (uses credits)
 - `rbai figure create`: Draw a figure from a review, a project or a page (uses the month's drawings or credits)
-- `rbai figure edit`: Ask for a change: draws a new version (uses the month's drawings or credits)
+- `rbai figure edit`: Edit with AI on a drawn figure: draws a new version (uses the month's drawings or credits; a chat's plot is `rbai plot edit`)
 - `rbai figure retry`: Draw a failed figure again
-- `rbai plot edit`: Change a chat's figure with AI: the model rewrites its program, the sandbox runs it, the model checks the figure, and it is saved (uses credits)
+- `rbai plot edit`: Change a chat's plot with AI (a figure an answer drew with code): the model rewrites its program, the sandbox runs it, the model checks the plot, and it is saved (uses credits)
 - `rbai html edit`: Change a chat's page with AI: the model edits the page, the new version is saved in the chat and here (uses credits)
+- `rbai pymol edit`: Change a chat's PyMOL render with AI: the model rewrites its PyMOL script and PyMOL draws it again (uses credits)
 - `rbai coauthor ask`: Ask the co-author to write in a page (uses credits)
 - `rbai galaxy ask`: Give the Galaxy agent a task; live steps on stderr, the answer on stdout (uses credits)
 - `rbai galaxy chat`: Chat with the Galaxy agent in the terminal (uses credits)
@@ -126,7 +127,7 @@ These spend the user's RBAi credits (or a monthly allowance first, then credits)
 
 ## Commands
 
-211 commands. Each lists its synopsis, arguments, flags (type and default), whether it needs a key,
+212 commands. Each lists its synopsis, arguments, flags (type and default), whether it needs a key,
 changes data, spends credits or can wait, what `-o json` returns where the shape is fixed by the CLI, its MCP tool,
 and examples. Exit codes are the table above for every command; `--wait` commands exit 1 when the work ends failed.
 
@@ -152,6 +153,7 @@ and examples. Exit codes are the table above for every command; `--wait` command
 - **rbai figure**: [list](#cmd-figure-list), [show](#cmd-figure-show), [create](#cmd-figure-create), [edit](#cmd-figure-edit), [retry](#cmd-figure-retry), [restore](#cmd-figure-restore), [export](#cmd-figure-export), [add-to-page](#cmd-figure-add-to-page), [delete](#cmd-figure-delete)
 - **rbai plot**: [edit](#cmd-plot-edit)
 - **rbai html**: [edit](#cmd-html-edit)
+- **rbai pymol**: [edit](#cmd-pymol-edit)
 - **rbai manuscript**: [list](#cmd-manuscript-list), [show](#cmd-manuscript-show), [append](#cmd-manuscript-append), [export](#cmd-manuscript-export), [delete](#cmd-manuscript-delete), [history](#cmd-manuscript-history), [open](#cmd-manuscript-open), [member list](#cmd-manuscript-member-list), [member add](#cmd-manuscript-member-add), [member update](#cmd-manuscript-member-update), [member remove](#cmd-manuscript-member-remove)
 - **rbai coauthor**: [ask](#cmd-coauthor-ask), [list](#cmd-coauthor-list), [show](#cmd-coauthor-show), [cancel](#cmd-coauthor-cancel)
 - **rbai galaxy**: [ask](#cmd-galaxy-ask), [chat](#cmd-galaxy-chat), [jobs](#cmd-galaxy-jobs), [histories](#cmd-galaxy-histories), [datasets](#cmd-galaxy-datasets), [download](#cmd-galaxy-download), [workflows](#cmd-galaxy-workflows), [test](#cmd-galaxy-test), [key set](#cmd-galaxy-key-set), [key list](#cmd-galaxy-key-list), [key use](#cmd-galaxy-key-use), [key delete](#cmd-galaxy-key-delete)
@@ -194,7 +196,7 @@ Chat with RBAi in the terminal (the full-screen chat; `rbai` alone opens it too)
 rbai chat [prompt...] [flags]
 ```
 
-The same assistant, tools and conversations as the web app's chat: a conversation started here is listed in the web app (/open opens it there). Enter sends; `\` + Enter, Ctrl-J or Alt-Enter add a line; ↑/↓ history; Tab completes /commands and @files; Esc or Ctrl-C stops an answer (the server stops it too); Ctrl-O shows reasoning and tool details; Ctrl-D or Ctrl-C twice leaves. Type / for the commands: /help /new /resume /project /effort /model /attach /jobs /usage /open /export, the research workflows /review /galaxy /connect /rbai /structure /slides /files /download /skills /tools /memory /link, and /doctor /theme /feedback /login /logout /details /clear /exit; @ attaches a file or tags a tool, skill or database. In a folder (local mode, on by default): RBAi reads, searches and edits the files there and runs commands on this computer, asking first; what it reads is sent to the AI model. The first time in a folder it asks whether it may (remembered per folder). Shift+Tab changes the mode (ask before changes, edit without asking, plan first, read only); /local, /mode, /undo, /rewind and /init manage it; --no-local turns it off for a run. Needs a terminal; scripts and agents use `rbai ask` (or `rbai -p`). Uses credits.
+The same assistant, tools and conversations as the web app's chat: a conversation started here is listed in the web app (/open opens it there). Enter sends; `\` + Enter, Ctrl-J or Alt-Enter add a line; ↑/↓ history; Tab completes /commands and @files; Esc or Ctrl-C stops an answer (the server stops it too); Ctrl-O shows reasoning and tool details; Ctrl-D or Ctrl-C twice leaves. Type / for the commands: /help /new /resume /project /effort /model /attach /jobs /usage /open /export, the research workflows /review /galaxy /connect /rbai /structure /slides /files /download /edit /skills /tools /memory /link, and /doctor /theme /feedback /login /logout /details /clear /exit; Edit with AI on what an answer shows: each plot, PyMOL render, HTML page and structure has "Edit with AI: /edit <n> <change>" under it (/structure <n> shows a structure's saved versions); the model's thinking shows as it works, and Esc stops it. @ attaches a file or tags a tool, skill or database. In a folder (local mode, on by default): RBAi reads, searches and edits the files there and runs commands on this computer, asking first; what it reads is sent to the AI model. The first time in a folder it asks whether it may (remembered per folder). Shift+Tab changes the mode (ask before changes, edit without asking, plan first, read only); /local, /mode, /undo, /rewind and /init manage it; --no-local turns it off for a run. Needs a terminal; scripts and agents use `rbai ask` (or `rbai -p`). Uses credits.
 
 | Argument | Required | Description |
 | --- | --- | --- |
@@ -2084,7 +2086,7 @@ rbai slides delete <id> --yes
 
 ## rbai structure
 
-Structure Studio: Edit with AI on a chat's 3D structure, its versions and files.
+Structure Studio: Edit with AI on a chat's 3D structure, its versions and files; in the chat: /edit <n> <change>.
 
 <a id="cmd-structure-show"></a>
 
@@ -2524,7 +2526,7 @@ rbai job download <id> 2 --dest results.csv
 
 ## rbai figure
 
-Figures and graphical abstracts: draw, edit, export.
+Drawn figures and graphical abstracts of a review, project or page: draw, edit with AI, export (a chat's plots: rbai plot).
 
 <a id="cmd-figure-list"></a>
 
@@ -2616,7 +2618,7 @@ rbai figure create --source-type review --source <review id> --preset nature --w
 
 ### rbai figure edit
 
-Ask for a change: draws a new version (uses the month's drawings or credits).
+Edit with AI on a drawn figure: draws a new version (uses the month's drawings or credits; a chat's plot is `rbai plot edit`).
 
 ```text
 rbai figure edit <id> <instruction...> [flags]
@@ -2783,13 +2785,13 @@ rbai figure delete <id> --yes
 
 ## rbai plot
 
-Edit a chat's Python figure with AI (Edit with AI), with the model's thinking as it works.
+Edit with AI on a chat's plot (Python, R or another script), with the model's thinking; in the chat: /edit <n> <change>.
 
 <a id="cmd-plot-edit"></a>
 
 ### rbai plot edit
 
-Change a chat's figure with AI: the model rewrites its program, the sandbox runs it, the model checks the figure, and it is saved (uses credits).
+Change a chat's plot with AI (a figure an answer drew with code): the model rewrites its program, the sandbox runs it, the model checks the plot, and it is saved (uses credits).
 
 ```text
 rbai plot edit <request...> [flags]
@@ -2823,7 +2825,7 @@ rbai plot edit --session <chat id> --code ace2_tpm_boxplot-edit.py "Remove the t
 
 ## rbai html
 
-Edit a chat's HTML page with AI (Edit with AI), with the model's thinking as it works.
+Edit with AI on a chat's HTML page, with the model's thinking; in the chat: /edit <n> <change>.
 
 <a id="cmd-html-edit"></a>
 
@@ -2858,6 +2860,44 @@ The page is the newest one an answer of the chat made, or the one --page names (
 ```sh
 rbai html edit --session <chat id> "Make the heading dark green and add a legend to the chart"
 rbai html edit --session <chat id> --page "TP53 dashboard" --ver 2 "Sort the table by p-value" --effort low
+```
+
+## rbai pymol
+
+Edit with AI on a chat's PyMOL render, with the model's thinking; in the chat: /edit <n> <change>.
+
+<a id="cmd-pymol-edit"></a>
+
+### rbai pymol edit
+
+Change a chat's PyMOL render with AI: the model rewrites its PyMOL script and PyMOL draws it again (uses credits).
+
+```text
+rbai pymol edit <request...> [flags]
+```
+
+The render is the newest PyMOL figure an answer of the chat showed, the one --figure numbers (1 is the chat's first), or the record an earlier edit saved here (--code). The model rewrites the figure's PyMOL script, and PyMOL ray-traces it again in your sandbox with the same structure, as the web's Edit with AI on the figure does. The new image is written here with a <name>.pymol.json record beside it (the script, the structure and the edits so far), so the next edit starts from it with --code. The model's thinking shows while it works. Ctrl-C stops the edit on the server too.
+
+| Argument | Required | Description |
+| --- | --- | --- |
+| `<request...>` | yes | What to change |
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--session <id>` | string |  | The chat whose render to edit (`rbai session list`) |
+| `--figure <n>` | number |  | The render's number among the chat's PyMOL renders (default: the newest) |
+| `--code <file>` | string |  | Edit from this record instead: an earlier edit's .pymol.json |
+| `--dest <path>` | string |  | Where to write the new image (default: <label>-edit-<n>.png here) |
+
+- Sign-in: needs a key (`rbai auth login` or RBAI_API_KEY).
+- Changes: creates or changes data.
+- Credits: **spends credits** (or the month's allowance, then credits).
+- `-o json`: {sessionId, request, reply, image: {file, bytes}, recordFile, script, usage: {creditTokens, credits}}.
+- MCP: not an MCP tool.
+
+```sh
+rbai pymol edit --session <chat id> "Colour chain B salmon and label the ligand"
+rbai pymol edit --code 1YCR-edit-1.pymol.json "Use a white background"   # Start from an earlier edit
 ```
 
 ## rbai manuscript

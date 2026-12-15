@@ -108,6 +108,10 @@ rbai session file <sessionId> volcano_plot.png --dest figures/volcano_plot.png
 # The new figure is saved under its "-edit" name with its program beside it (.py); --code starts the next edit from it.
 rbai plot edit --session <sessionId> --figure volcano_plot.png "Label the 10 most significant genes" -o json --no-input
 
+# Edit with AI for a PyMOL render an answer showed (its PyMOL script is rewritten and drawn again).
+# The new image is saved with a <name>.pymol.json record beside it; --code starts the next edit from it.
+rbai pymol edit --session <sessionId> "Colour chain B salmon and label the ligand" -o json --no-input
+
 # Any file the answer links to (`links[].href`): a Word or Excel file RBAi built, a sandbox file,
 # a file or folder on a project's computer (a big file comes through the server's copy, with progress).
 rbai session save "/api/chat-files/stored/<sessionId>/<sha256>.docx/report.docx" --dest report.docx

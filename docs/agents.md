@@ -1,4 +1,4 @@
-# Using the RBAi CLI from an AI agent (rbai 1.7.3)
+# Using the RBAi CLI from an AI agent (rbai 1.7.4)
 
 RBAi is a research assistant for the life sciences, made by The Dream Lab Innovations
 (https://rbai.thedreamlabinnovations.com). It answers biomedical questions with live databases and tools
@@ -16,7 +16,7 @@ JSON. When this guide and the CLI disagree, the CLI wins: it describes the versi
 ## 1. Check that rbai is installed
 
 ```sh
-rbai --version          # 1.7.3 or later
+rbai --version          # 1.7.4 or later
 rbai doctor -o json     # Node, the config folder, the network, the API and the sign-in, each with a fix
 ```
 
@@ -183,10 +183,11 @@ These commands spend the user's RBAi credits (or a monthly allowance first, then
 - `rbai slides edit`: Ask the AI to change a presentation (uses credits)
 - `rbai structure ask`: Edit with AI: ask Structure Studio to change, analyse or render a structure (uses credits)
 - `rbai figure create`: Draw a figure from a review, a project or a page (uses the month's drawings or credits)
-- `rbai figure edit`: Ask for a change: draws a new version (uses the month's drawings or credits)
+- `rbai figure edit`: Edit with AI on a drawn figure: draws a new version (uses the month's drawings or credits; a chat's plot is `rbai plot edit`)
 - `rbai figure retry`: Draw a failed figure again
-- `rbai plot edit`: Change a chat's figure with AI: the model rewrites its program, the sandbox runs it, the model checks the figure, and it is saved (uses credits)
+- `rbai plot edit`: Change a chat's plot with AI (a figure an answer drew with code): the model rewrites its program, the sandbox runs it, the model checks the plot, and it is saved (uses credits)
 - `rbai html edit`: Change a chat's page with AI: the model edits the page, the new version is saved in the chat and here (uses credits)
+- `rbai pymol edit`: Change a chat's PyMOL render with AI: the model rewrites its PyMOL script and PyMOL draws it again (uses credits)
 - `rbai coauthor ask`: Ask the co-author to write in a page (uses credits)
 - `rbai galaxy ask`: Give the Galaxy agent a task; live steps on stderr, the answer on stdout (uses credits)
 - `rbai galaxy chat`: Chat with the Galaxy agent in the terminal (uses credits)
@@ -337,6 +338,10 @@ rbai session file <sessionId> volcano_plot.png --dest figures/volcano_plot.png
 # Edit with AI for a figure an answer drew in Python (spends credits; minutes at max effort, no time limit).
 # The new figure is saved under its "-edit" name with its program beside it (.py); --code starts the next edit from it.
 rbai plot edit --session <sessionId> --figure volcano_plot.png "Label the 10 most significant genes" -o json --no-input
+
+# Edit with AI for a PyMOL render an answer showed (its PyMOL script is rewritten and drawn again).
+# The new image is saved with a <name>.pymol.json record beside it; --code starts the next edit from it.
+rbai pymol edit --session <sessionId> "Colour chain B salmon and label the ligand" -o json --no-input
 
 # Any file the answer links to (`links[].href`): a Word or Excel file RBAi built, a sandbox file,
 # a file or folder on a project's computer (a big file comes through the server's copy, with progress).
