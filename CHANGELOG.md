@@ -2,6 +2,17 @@
 
 All notable changes to the RBAi CLI (`rbai`, npm package `rbai-cli`).
 
+## 1.7.5 (15 Dec 2026)
+Added:
+- A resumed chat (`rbai -c`, `rbai -r`, `/resume`, `--session`) now numbers the items of its earlier answers the way a
+  new answer's are numbered: plots, PyMOL renders, HTML pages, structures, images and files. Each one shows its number
+  under the answer, and an item the web app can edit has "Edit with AI: /edit <n> <change>" under it, as the web keeps
+  the button on every earlier answer. `/edit`, `/files`, `/download` and `/structure` take them. The CLI reads them
+  from the chat's stored messages, which the web app also shows an old chat from.
+- In a resumed chat, `/feedback` reports the last stored answer, and `/model` names the model that wrote it.
+Fixed:
+- In the chat, a second answer's first plot or file got no number of its own. The number drawn under it named no item,
+  or another answer's item, so `/edit` and `/download` of it failed.
 ## 1.7.4 (15 Dec 2026)
 Added:
 - Edit with AI in the chat, where the item is. In `rbai` and `rbai chat`, each plot, PyMOL render and HTML page an
