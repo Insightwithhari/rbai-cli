@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  RBAi, the research assistant for the life sciences, in your terminal.
+  RBAi, the AI research assistant for biology and bioinformatics, in your terminal and in your AI coding tools.
 </p>
 
 <p align="center">
@@ -22,8 +22,8 @@
 
 You ask a research question in plain words. RBAi looks it up in biology databases such as UniProt, PDB, ClinVar,
 Ensembl, ChEMBL and PubMed, runs an analysis in a private cloud sandbox when it needs one, and writes an answer with
-links back to the records. The RBAi CLI, the command `rbai`, brings this to your terminal, to your scripts and to the
-AI agent in your code editor.
+links back to the records. The RBAi CLI, the command `rbai`, brings this to your terminal, to your scripts and, as an
+MCP server, to the AI agent in your code editor.
 
 It is the same RBAi as the web app at [rbai.thedreamlabinnovations.com](https://rbai.thedreamlabinnovations.com),
 with the same account. A conversation you start in the terminal also appears in the web app, and the other way
