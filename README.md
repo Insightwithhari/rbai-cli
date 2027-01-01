@@ -14,6 +14,11 @@
   <a href="https://rbai.thedreamlabinnovations.com/docs/cli-access"><img alt="Documentation" src="https://img.shields.io/badge/docs-read-0B65C9"></a>
   <a href="CHANGELOG.md"><img alt="Changelog" src="https://img.shields.io/badge/changelog-latest-64748B"></a>
   <a href="https://doi.org/10.5281/zenodo.24590545"><img alt="DOI 10.5281/zenodo.24590545" src="https://zenodo.org/badge/DOI/10.5281/zenodo.24590545.svg"></a>
+  <br>
+  <a href="LICENSE.md"><img alt="Licence: proprietary. The CLI is closed source, and LICENSE.md gives its terms" src="https://img.shields.io/badge/licence-proprietary-64748B"></a>
+  <a href="https://cli.thedreamlabinnovations.com/latest.json"><img alt="Builds for Windows, macOS and Linux" src="https://img.shields.io/badge/builds-Windows_%7C_macOS_%7C_Linux-64748B"></a>
+  <a href="https://registry.npmjs.org/rbai-cli/latest"><img alt="The npm package needs Node.js 22 or newer. The installers need no Node.js" src="https://img.shields.io/badge/npm_package-Node.js_22%2B-339933?logo=nodedotjs&logoColor=white"></a>
+  <a href="https://bio.tools/rbai"><img alt="Listed in bio.tools as rbai" src="https://img.shields.io/badge/bio.tools-rbai-0B65C9"></a>
 </p>
 
 <p align="center">
